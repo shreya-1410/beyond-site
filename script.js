@@ -126,6 +126,30 @@ editables.forEach(el => {
   el.addEventListener('input', () => { clearTimeout(el._t); el._t = setTimeout(saveContent, 600); });
 });
 
+// --- Netlify forms (Volunteer / Partner / Donate) ---
+document.querySelectorAll('.mini-form').forEach(form => {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const statusEl = form.querySelector('.form-status');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    try {
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
+      form.querySelectorAll('input, select, textarea').forEach(el => { if (el.name !== 'form-name') el.value = ''; });
+      statusEl.textContent = "Thanks — we'll be in touch!";
+      statusEl.className = 'form-status success';
+    } catch (err) {
+      statusEl.textContent = 'Something went wrong — please try again.';
+      statusEl.className = 'form-status error';
+    }
+    submitBtn.disabled = false;
+  });
+});
+
 // --- Fade-in on scroll ---
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {

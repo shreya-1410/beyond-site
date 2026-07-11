@@ -376,7 +376,45 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
   box-shadow: var(--shadow);
 }
 .involved-card h3 { color: var(--teal); font-size: 1.15rem; }
-.involved-card p { font-size: 0.92rem; margin: 0; }
+.involved-card p { font-size: 0.92rem; margin: 0 0 14px; }
+
+.mini-form { text-align: left; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.hp-field { position: absolute; left: -9999px; }
+.mini-form input,
+.mini-form select,
+.mini-form textarea {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  background: var(--cream);
+  color: var(--ink);
+  resize: vertical;
+}
+.mini-form input:focus,
+.mini-form select:focus,
+.mini-form textarea:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
+.form-note { font-size: 0.78rem; color: var(--ink-soft); margin: 0; }
+.btn-mini {
+  align-self: flex-start;
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.btn-mini:hover { opacity: 0.9; }
+.form-status { font-size: 0.85rem; font-weight: 700; margin: 4px 0 0; }
+.form-status.success { color: var(--green); }
+.form-status.error { color: var(--coral); }
+.form-status.hidden { display: none; }
+
+.general-contact { margin-top: 20px; }
 
 .footer {
   text-align: center;

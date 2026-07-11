@@ -132,20 +132,56 @@
   <section id="involved" class="involved">
     <h2 class="editable" data-key="involved-title">Ways to be part of it</h2>
     <div class="involved-grid">
+
       <div class="involved-card">
         <h3 class="editable" data-key="involved-1-title">Volunteer</h3>
         <p class="editable" data-key="involved-1-text">Adopt a HomeHelp family or join a Comfort Kits workshop.</p>
+        <form name="volunteer" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mini-form">
+          <input type="hidden" name="form-name" value="volunteer">
+          <p class="hp-field"><label>Don't fill this out: <input name="bot-field"></label></p>
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="Your email" required>
+          <select name="interest" required>
+            <option value="">I'm interested in...</option>
+            <option value="HomeHelp">HomeHelp</option>
+            <option value="Comfort Kits workshop">Comfort Kits workshop</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+          <button type="submit" class="btn btn-mini">Send</button>
+          <p class="form-status hidden"></p>
+        </form>
       </div>
+
       <div class="involved-card">
         <h3 class="editable" data-key="involved-2-title">Partner</h3>
         <p class="editable" data-key="involved-2-text">Hospitals and clinics can partner with us to deliver kits and refer families.</p>
+        <form name="partner" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mini-form">
+          <input type="hidden" name="form-name" value="partner">
+          <p class="hp-field"><label>Don't fill this out: <input name="bot-field"></label></p>
+          <input type="text" name="organization" placeholder="Organization name" required>
+          <input type="email" name="email" placeholder="Contact email" required>
+          <textarea name="message" placeholder="How would you like to partner?" rows="2"></textarea>
+          <button type="submit" class="btn btn-mini">Send</button>
+          <p class="form-status hidden"></p>
+        </form>
       </div>
+
       <div class="involved-card">
         <h3 class="editable" data-key="involved-3-title">Donate</h3>
         <p class="editable" data-key="involved-3-text">Help fund kit supplies and volunteer coordination.</p>
+        <form name="donate" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mini-form">
+          <input type="hidden" name="form-name" value="donate">
+          <p class="hp-field"><label>Don't fill this out: <input name="bot-field"></label></p>
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="Your email" required>
+          <p class="form-note">We'll follow up with ways to give — we're not set up to process payments directly yet.</p>
+          <button type="submit" class="btn btn-mini">Send</button>
+          <p class="form-status hidden"></p>
+        </form>
       </div>
+
     </div>
-    <a href="mailto:hello@example.org" class="btn btn-primary">Reach out to us</a>
+    <a href="mailto:hello@example.org" class="btn btn-ghost general-contact editable-link" data-key="general-contact-email">General questions? Email us</a>
   </section>
 
 </main>
