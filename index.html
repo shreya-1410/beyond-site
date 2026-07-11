@@ -181,7 +181,19 @@
       </div>
 
     </div>
-    <a href="mailto:hello@example.org" class="btn btn-ghost general-contact editable-link" data-key="general-contact-email">General questions? Email us</a>
+
+    <div class="general-contact">
+      <p class="editable" data-key="general-contact-lead">Have a general question instead?</p>
+      <form name="general" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mini-form general-form">
+        <input type="hidden" name="form-name" value="general">
+        <p class="hp-field"><label>Don't fill this out: <input name="bot-field"></label></p>
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Your email" required>
+        <textarea name="message" placeholder="Your question" rows="2" required></textarea>
+        <button type="submit" class="btn btn-mini">Send</button>
+        <p class="form-status hidden"></p>
+      </form>
+    </div>
   </section>
 
 </main>
