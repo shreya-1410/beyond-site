@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo editable" data-key="logo">beyond</a>
+    <nav class="nav-links">
+      <a href="#programs">Programs</a>
+      <a href="#homehelp">HomeHelp</a>
+      <a href="#ripple">Ripple</a>
+      <a href="#comfort-kits">Comfort Kits</a>
+      <a href="#involved" class="nav-cta">Get Involved</a>
+    </nav>
+  </div>
+</header>
+
+<div id="edit-bar" class="edit-bar hidden">
+  <span>✏️ Edit mode is on — click any highlighted text to change it. Changes save automatically in this browser.</span>
+  <div class="edit-bar-actions">
+    <button id="reset-content">Reset to default</button>
+    <button id="edit-done">Done editing</button>
+  </div>
+</div>
+
+<main id="top">
+
+  <section class="hero">
+    <p class="eyebrow editable" data-key="hero-eyebrow">a nonprofit for people, not just patients</p>
+    <h1 class="editable" data-key="hero-title">Care that goes <em>beyond</em> the hospital room.</h1>
+    <p class="hero-sub editable" data-key="hero-sub">We support the people whose lives change when someone they love gets sick — and the people who quietly hold everything together at home.</p>
+    <div class="hero-actions">
+      <a href="#involved" class="btn btn-primary">Get Involved</a>
+      <a href="#programs" class="btn btn-ghost">See Our Programs</a>
+    </div>
+  </section>
+
+  <section class="mission">
+    <p class="editable" data-key="mission-text">Illness doesn't stay in one room. It reaches into laundry piles, missed school pickups, quiet siblings, and tired caregivers. <strong>Beyond</strong> builds programs for every ripple of that experience — starting with real, hands-on help at home.</p>
+  </section>
+
+  <section id="programs" class="section-header">
+    <p class="eyebrow editable" data-key="programs-eyebrow">our programs</p>
+    <h2 class="editable" data-key="programs-title">Three ways we show up</h2>
+  </section>
+
+  <!-- HomeHelp — flagship -->
+  <section id="homehelp" class="program-feature">
+    <div class="feature-tag">🏠 flagship program</div>
+    <h2 class="editable" data-key="hh-title">HomeHelp</h2>
+    <p class="feature-lead editable" data-key="hh-lead">Everyday help for elderly and disabled neighbors — the small tasks that pile up into something overwhelming.</p>
+
+    <div class="chip-grid">
+      <span class="chip editable" data-key="hh-chip-1">🧹 Organizing</span>
+      <span class="chip editable" data-key="hh-chip-2">🌿 Yard work</span>
+      <span class="chip editable" data-key="hh-chip-3">💻 Technology help</span>
+      <span class="chip editable" data-key="hh-chip-4">🛋️ Moving furniture</span>
+      <span class="chip editable" data-key="hh-chip-5">🛒 Grocery shopping</span>
+      <span class="chip editable" data-key="hh-chip-6">🐾 Pet care</span>
+      <span class="chip editable" data-key="hh-chip-7">🔧 Simple home tasks</span>
+    </div>
+
+    <div class="callout">
+      <p class="editable" data-key="hh-callout">As we grow, volunteers <strong>"adopt" a family</strong> and provide regular, ongoing support — not just a one-time favor, but a standing relationship.</p>
+    </div>
+
+    <a href="#involved" class="btn btn-primary">Volunteer with HomeHelp</a>
+  </section>
+
+  <!-- Ripple Project -->
+  <section id="ripple" class="program-feature alt">
+    <div class="feature-tag">〰️ in development</div>
+    <h2 class="editable" data-key="ripple-title">The Ripple Project</h2>
+    <p class="feature-lead editable" data-key="ripple-lead">Illness doesn't just affect the patient — it ripples through an entire family. This program supports everyone whose life changes because someone they love is sick.</p>
+
+    <div class="ripple-grid">
+      <div class="ripple-card ripple-blue">
+        <h3 class="editable" data-key="ripple-1-title">💙 Ripple Siblings</h3>
+        <p class="editable" data-key="ripple-1-text">Support for brothers and sisters who often get overlooked while a sibling is sick.</p>
+      </div>
+      <div class="ripple-card ripple-green">
+        <h3 class="editable" data-key="ripple-2-title">💚 Ripple Caregivers</h3>
+        <p class="editable" data-key="ripple-2-text">Resources and breathing room for the people doing the caregiving, day after day.</p>
+      </div>
+      <div class="ripple-card ripple-yellow">
+        <h3 class="editable" data-key="ripple-3-title">💛 Ripple Families</h3>
+        <p class="editable" data-key="ripple-3-text">Whole-family support to hold routines, finances, and connection together.</p>
+      </div>
+      <div class="ripple-card ripple-purple">
+        <h3 class="editable" data-key="ripple-4-title">💜 Ripple Grief &amp; Recovery</h3>
+        <p class="editable" data-key="ripple-4-text">Space to process loss or recovery once the immediate crisis has passed.</p>
+      </div>
+    </div>
+    <p class="future-note editable" data-key="ripple-future">Long-term, each program could be led by its own officer, with regular meetings to make sure the people we serve are actually being reached.</p>
+  </section>
+
+  <!-- Comfort Kits — workshop -->
+  <section id="comfort-kits" class="program-feature">
+    <div class="feature-tag">🎁 workshop</div>
+    <h2 class="editable" data-key="ck-title">Comfort Kits</h2>
+    <p class="feature-lead editable" data-key="ck-lead">Hands-on kit-building workshops — an easy, low-lift way to get people involved and put comfort directly into hospital partners' hands.</p>
+
+    <div class="chip-grid">
+      <span class="chip editable" data-key="ck-chip-1">Pediatric patients</span>
+      <span class="chip editable" data-key="ck-chip-2">Cancer patients</span>
+      <span class="chip editable" data-key="ck-chip-3">NICU families</span>
+      <span class="chip editable" data-key="ck-chip-4">Emergency room visitors</span>
+      <span class="chip editable" data-key="ck-chip-5">Mental health patients</span>
+      <span class="chip editable" data-key="ck-chip-6">Surgery recovery patients</span>
+    </div>
+
+    <div class="callout">
+      <p class="editable" data-key="ck-callout">Each kit is customized to who it's for, and delivered through our hospital partners.</p>
+    </div>
+
+    <a href="#involved" class="btn btn-secondary">Host a Kit-Building Workshop</a>
+  </section>
+
+  <section id="involved" class="involved">
+    <h2 class="editable" data-key="involved-title">Ways to be part of it</h2>
+    <div class="involved-grid">
+      <div class="involved-card">
+        <h3 class="editable" data-key="involved-1-title">Volunteer</h3>
+        <p class="editable" data-key="involved-1-text">Adopt a HomeHelp family or join a Comfort Kits workshop.</p>
+      </div>
+      <div class="involved-card">
+        <h3 class="editable" data-key="involved-2-title">Partner</h3>
+        <p class="editable" data-key="involved-2-text">Hospitals and clinics can partner with us to deliver kits and refer families.</p>
+      </div>
+      <div class="involved-card">
+        <h3 class="editable" data-key="involved-3-title">Donate</h3>
+        <p class="editable" data-key="involved-3-text">Help fund kit supplies and volunteer coordination.</p>
+      </div>
+    </div>
+    <a href="mailto:hello@example.org" class="btn btn-primary">Reach out to us</a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p class="editable" data-key="footer-name">beyond</p>
+  <p class="editable" data-key="footer-tag">Care that goes beyond the hospital room.</p>
+  <button id="edit-lock-btn" class="edit-lock-btn" aria-label="Site staff access">·</button>
+</footer>
+
+<div id="password-modal" class="password-modal hidden">
+  <div class="password-box">
+    <h3>Edit access</h3>
+    <p>Enter the password to make changes for everyone.</p>
+    <input type="password" id="password-input" placeholder="Password" autocomplete="off">
+    <p id="password-error" class="password-error hidden">Incorrect password — try again.</p>
+    <div class="password-actions">
+      <button id="password-cancel" type="button">Cancel</button>
+      <button id="password-submit" type="button">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
