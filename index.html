@@ -141,12 +141,31 @@
           <p class="hp-field"><label>Don't fill this out: <input name="bot-field"></label></p>
           <input type="text" name="name" placeholder="Your name" required>
           <input type="email" name="email" placeholder="Your email" required>
-          <select name="interest" required>
-            <option value="">I'm interested in...</option>
-            <option value="HomeHelp">HomeHelp</option>
-            <option value="Comfort Kits workshop">Comfort Kits workshop</option>
-            <option value="Not sure yet">Not sure yet</option>
+          <input type="tel" name="phone" placeholder="Phone number" required>
+          <input type="text" name="age_or_grade" placeholder="Age or grade (optional)">
+          <select name="availability" required>
+            <option value="">Availability</option>
+            <option value="Weekdays">Weekdays</option>
+            <option value="Weekends">Weekends</option>
+            <option value="Evenings">Evenings</option>
+            <option value="Flexible">Flexible</option>
           </select>
+          <fieldset class="checkbox-group">
+            <legend>Areas of interest</legend>
+            <label><input type="checkbox" name="interest" value="HomeHelp"> HomeHelp</label>
+            <label><input type="checkbox" name="interest" value="Comfort Kits workshop"> Comfort Kits workshop</label>
+            <label><input type="checkbox" name="interest" value="Events"> Events</label>
+            <label><input type="checkbox" name="interest" value="Not sure yet"> Not sure yet</label>
+          </fieldset>
+          <textarea name="skills" placeholder="Relevant skills (optional)" rows="2"></textarea>
+          <select name="transportation">
+            <option value="">Reliable transportation?</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+            <option value="Sometimes">Sometimes</option>
+          </select>
+          <input type="text" name="emergency_contact" placeholder="Emergency contact name + phone (if under 18)">
+          <textarea name="why" placeholder="Why do you want to volunteer?" rows="2" required></textarea>
           <button type="submit" class="btn btn-mini">Send</button>
           <p class="form-status hidden"></p>
         </form>
@@ -159,8 +178,25 @@
           <input type="hidden" name="form-name" value="partner">
           <p class="hp-field"><label>Don't fill this out: <input name="bot-field"></label></p>
           <input type="text" name="organization" placeholder="Organization name" required>
+          <input type="text" name="contact_person" placeholder="Contact person" required>
           <input type="email" name="email" placeholder="Contact email" required>
-          <textarea name="message" placeholder="How would you like to partner?" rows="2"></textarea>
+          <select name="org_type" required>
+            <option value="">Organization type</option>
+            <option value="Hospital/Clinic">Hospital / Clinic</option>
+            <option value="School">School</option>
+            <option value="Business">Business</option>
+            <option value="Community organization">Community organization</option>
+            <option value="Other">Other</option>
+          </select>
+          <fieldset class="checkbox-group">
+            <legend>Interested in</legend>
+            <label><input type="checkbox" name="partnership_type" value="Deliver Comfort Kits"> Deliver Comfort Kits</label>
+            <label><input type="checkbox" name="partnership_type" value="Refer families to HomeHelp"> Refer families to HomeHelp</label>
+            <label><input type="checkbox" name="partnership_type" value="Volunteer support"> Volunteer support</label>
+            <label><input type="checkbox" name="partnership_type" value="Financial support"> Financial support</label>
+            <label><input type="checkbox" name="partnership_type" value="Other"> Other</label>
+          </fieldset>
+          <textarea name="message" placeholder="Anything else you'd like us to know?" rows="2"></textarea>
           <button type="submit" class="btn btn-mini">Send</button>
           <p class="form-status hidden"></p>
         </form>
@@ -175,6 +211,35 @@
           <input type="text" name="name" placeholder="Your name" required>
           <input type="email" name="email" placeholder="Your email" required>
           <p class="form-note">We'll follow up with ways to give — we're not set up to process payments directly yet.</p>
+          <button type="submit" class="btn btn-mini">Send</button>
+          <p class="form-status hidden"></p>
+        </form>
+      </div>
+
+      <div class="involved-card">
+        <h3 class="editable" data-key="involved-4-title">Request Support</h3>
+        <p class="editable" data-key="involved-4-text">Need help from HomeHelp, or want a Comfort Kit for someone? Tell us about it.</p>
+        <form name="request" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mini-form">
+          <input type="hidden" name="form-name" value="request">
+          <p class="hp-field"><label>Don't fill this out: <input name="bot-field"></label></p>
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="Your email" required>
+          <input type="tel" name="phone" placeholder="Phone number (optional)">
+          <select name="support_type" required>
+            <option value="">What kind of support?</option>
+            <option value="HomeHelp">HomeHelp</option>
+            <option value="Comfort Kit">Comfort Kit</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+          <select name="contact_method">
+            <option value="">Preferred contact method</option>
+            <option value="Phone">Phone</option>
+            <option value="Email">Email</option>
+            <option value="Text">Text</option>
+          </select>
+          <input type="text" name="area" placeholder="City / area">
+          <input type="text" name="best_time" placeholder="Best time to reach you">
+          <textarea name="notes" placeholder="Anything else you'd like us to know?" rows="2"></textarea>
           <button type="submit" class="btn btn-mini">Send</button>
           <p class="form-status hidden"></p>
         </form>
