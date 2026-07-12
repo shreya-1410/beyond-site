@@ -1,3 +1,28 @@
 [build]
   publish = "."
   functions = "netlify/functions"
+
+[[redirects]]
+  from = "/volunteer"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/seekhelp"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/partner"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/donate"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/general"
+  to = "/index.html"
+  status = 200

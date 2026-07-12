@@ -126,15 +126,42 @@ editables.forEach(el => {
   el.addEventListener('input', () => { clearTimeout(el._t); el._t = setTimeout(saveContent, 600); });
 });
 
-// --- Tabs (Volunteer / Get Help / Partner / Donate / General) ---
+// --- Tabs (Volunteer / Get Help / Partner / Donate / General), each with its own URL ---
+const TAB_ROUTES = {
+  volunteer: '/volunteer',
+  request: '/seekhelp',
+  partner: '/partner',
+  donate: '/donate',
+  general: '/general'
+};
+
+function activateTab(tabKey, updateUrl) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabKey));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === tabKey));
+  if (updateUrl) {
+    const path = TAB_ROUTES[tabKey] || '/';
+    if (location.pathname !== path) history.pushState({ tab: tabKey }, '', path);
+  }
+}
+
 document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelector(`.tab-panel[data-panel="${btn.dataset.tab}"]`).classList.add('active');
-  });
+  btn.addEventListener('click', () => activateTab(btn.dataset.tab, true));
 });
+
+window.addEventListener('popstate', () => {
+  const key = Object.keys(TAB_ROUTES).find(k => TAB_ROUTES[k] === location.pathname);
+  activateTab(key || 'volunteer', false);
+});
+
+(function initTabFromUrl() {
+  const key = Object.keys(TAB_ROUTES).find(k => TAB_ROUTES[k] === location.pathname);
+  if (key) {
+    activateTab(key, false);
+    window.addEventListener('load', () => {
+      document.querySelector('#involved')?.scrollIntoView();
+    });
+  }
+})();
 
 // --- Netlify forms (Volunteer / Partner / Donate) ---
 document.querySelectorAll('.mini-form').forEach(form => {
