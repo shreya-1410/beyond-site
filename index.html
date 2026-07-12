@@ -131,9 +131,18 @@
 
   <section id="involved" class="involved">
     <h2 class="editable" data-key="involved-title">Ways to be part of it</h2>
-    <div class="involved-grid">
 
-      <div class="involved-card">
+    <div class="tab-nav">
+      <button type="button" class="tab-btn active" data-tab="volunteer">Volunteer</button>
+      <button type="button" class="tab-btn" data-tab="request">Get Help</button>
+      <button type="button" class="tab-btn" data-tab="partner">Partner</button>
+      <button type="button" class="tab-btn" data-tab="donate">Donate</button>
+      <button type="button" class="tab-btn" data-tab="general">General Question</button>
+    </div>
+
+    <div class="tab-panels">
+
+      <div class="tab-panel active" data-panel="volunteer">
         <h3 class="editable" data-key="involved-1-title">Volunteer</h3>
         <p class="editable" data-key="involved-1-text">Adopt a HomeHelp family or join a Comfort Kits workshop.</p>
         <form name="volunteer" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mini-form">
@@ -171,7 +180,7 @@
         </form>
       </div>
 
-      <div class="involved-card">
+      <div class="tab-panel" data-panel="partner">
         <h3 class="editable" data-key="involved-2-title">Partner</h3>
         <p class="editable" data-key="involved-2-text">Hospitals and clinics can partner with us to deliver kits and refer families.</p>
         <form name="partner" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mini-form">
@@ -202,7 +211,7 @@
         </form>
       </div>
 
-      <div class="involved-card">
+      <div class="tab-panel" data-panel="donate">
         <h3 class="editable" data-key="involved-3-title">Donate</h3>
         <p class="editable" data-key="involved-3-text">Help fund kit supplies and volunteer coordination.</p>
         <form name="donate" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mini-form">
@@ -216,7 +225,7 @@
         </form>
       </div>
 
-      <div class="involved-card">
+      <div class="tab-panel" data-panel="request">
         <h3 class="editable" data-key="involved-4-title">Request Support</h3>
         <p class="editable" data-key="involved-4-text">Need help from HomeHelp, or want a Comfort Kit for someone? Tell us about it.</p>
         <form name="request" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mini-form">
@@ -245,19 +254,20 @@
         </form>
       </div>
 
-    </div>
+      <div class="tab-panel" data-panel="general">
+        <h3 class="editable" data-key="general-contact-lead">Have a general question?</h3>
+        <p class="editable" data-key="general-contact-sub">We'll get back to you as soon as we can.</p>
+        <form name="general" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mini-form">
+          <input type="hidden" name="form-name" value="general">
+          <p class="hp-field"><label>Don't fill this out: <input name="bot-field"></label></p>
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="Your email" required>
+          <textarea name="message" placeholder="Your question" rows="2" required></textarea>
+          <button type="submit" class="btn btn-mini">Send</button>
+          <p class="form-status hidden"></p>
+        </form>
+      </div>
 
-    <div class="general-contact">
-      <p class="editable" data-key="general-contact-lead">Have a general question instead?</p>
-      <form name="general" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mini-form general-form">
-        <input type="hidden" name="form-name" value="general">
-        <p class="hp-field"><label>Don't fill this out: <input name="bot-field"></label></p>
-        <input type="text" name="name" placeholder="Your name" required>
-        <input type="email" name="email" placeholder="Your email" required>
-        <textarea name="message" placeholder="Your question" rows="2" required></textarea>
-        <button type="submit" class="btn btn-mini">Send</button>
-        <p class="form-status hidden"></p>
-      </form>
     </div>
   </section>
 

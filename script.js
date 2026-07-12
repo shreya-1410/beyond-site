@@ -126,6 +126,16 @@ editables.forEach(el => {
   el.addEventListener('input', () => { clearTimeout(el._t); el._t = setTimeout(saveContent, 600); });
 });
 
+// --- Tabs (Volunteer / Get Help / Partner / Donate / General) ---
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelector(`.tab-panel[data-panel="${btn.dataset.tab}"]`).classList.add('active');
+  });
+});
+
 // --- Netlify forms (Volunteer / Partner / Donate) ---
 document.querySelectorAll('.mini-form').forEach(form => {
   form.addEventListener('submit', async (e) => {
@@ -161,7 +171,7 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.1 });
 
-document.querySelectorAll('.program-feature, .involved-card, .ripple-card').forEach(el => {
+document.querySelectorAll('.program-feature, .ripple-card').forEach(el => {
   el.style.opacity = 0;
   el.style.transform = 'translateY(24px)';
   el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
