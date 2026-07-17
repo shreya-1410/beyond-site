@@ -77,6 +77,10 @@
       <p class="editable" data-key="hh-callout">As we grow, volunteers <strong>"adopt" a family</strong> and provide regular, ongoing support — not just a one-time favor, but a standing relationship.</p>
     </div>
 
+    <div class="callout">
+      <p class="editable" data-key="hh-rollout">We're starting with a partnership with a local senior living / old age home, so volunteers can build real experience before we expand into hospitals.</p>
+    </div>
+
     <a href="#involved" class="btn btn-primary">Volunteer with HomeHelp</a>
   </section>
 
@@ -138,6 +142,7 @@
       <button type="button" class="tab-btn" data-tab="partner">Partner</button>
       <button type="button" class="tab-btn" data-tab="donate">Donate</button>
       <button type="button" class="tab-btn" data-tab="general">General Question</button>
+      <button type="button" class="tab-btn" data-tab="experience">Share Your Experience</button>
     </div>
 
     <div class="tab-panels">
@@ -268,6 +273,39 @@
         </form>
       </div>
 
+      <div class="tab-panel" data-panel="experience">
+        <h3 class="editable" data-key="experience-lead">Were you helped by a Beyond volunteer?</h3>
+        <p class="editable" data-key="experience-sub">Tell us about your experience — we'll make sure the volunteer who helped you hears about it. You can also just tell us in person and we'll add it for you.</p>
+        <form name="experience" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mini-form">
+          <input type="hidden" name="form-name" value="experience">
+          <p class="hp-field"><label>Don't fill this out: <input name="bot-field"></label></p>
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="text" name="volunteer_name" placeholder="Volunteer's name" required>
+          <textarea name="story" placeholder="Tell us about your experience" rows="3" required></textarea>
+          <input type="text" name="contact" placeholder="Phone or email (optional, in case we want to follow up)">
+          <button type="submit" class="btn btn-mini">Send</button>
+          <p class="form-status hidden"></p>
+        </form>
+      </div>
+
+    </div>
+
+    <div id="experiences-wall" class="experiences-wall hidden">
+      <h3 class="editable" data-key="experiences-wall-title">Stories from the people we've helped</h3>
+      <div id="experiences-list" class="experiences-list"></div>
+    </div>
+
+    <div id="publish-experience" class="publish-experience hidden">
+      <h3>Publish an experience (staff only)</h3>
+      <p class="form-note">This posts the story publicly and emails the volunteer directly.</p>
+      <div class="mini-form">
+        <input type="text" id="pub-senior-name" placeholder="Senior's name">
+        <input type="text" id="pub-volunteer-name" placeholder="Volunteer's name">
+        <input type="email" id="pub-volunteer-email" placeholder="Volunteer's email">
+        <textarea id="pub-story" placeholder="Their experience" rows="3"></textarea>
+        <button type="button" id="pub-submit" class="btn btn-mini">Publish &amp; notify volunteer</button>
+        <p id="pub-status" class="form-status hidden"></p>
+      </div>
     </div>
   </section>
 

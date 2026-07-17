@@ -110,6 +110,7 @@ function setEditing(on) {
   document.body.classList.toggle('editing', on);
   editBar.classList.toggle('hidden', !on);
   editables.forEach(el => { el.contentEditable = on; });
+  document.getElementById('publish-experience')?.classList.toggle('hidden', !on);
   if (!on) editPassword = null;
 }
 
@@ -132,7 +133,8 @@ const TAB_ROUTES = {
   request: '/seekhelp',
   partner: '/partner',
   donate: '/donate',
-  general: '/general'
+  general: '/general',
+  experience: '/myexperience'
 };
 
 function activateTab(tabKey, updateUrl) {
@@ -186,6 +188,82 @@ document.querySelectorAll('.mini-form').forEach(form => {
     submitBtn.disabled = false;
   });
 });
+
+// --- Experiences wall ---
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+async function loadExperiences() {
+  try {
+    const res = await fetch('/api/experiences');
+    if (!res.ok) return;
+    const list = await res.json();
+    const wall = document.getElementById('experiences-wall');
+    const listEl = document.getElementById('experiences-list');
+    if (!Array.isArray(list) || list.length === 0) {
+      wall.classList.add('hidden');
+      return;
+    }
+    listEl.innerHTML = list.map(item => `
+      <div class="experience-card">
+        <p class="experience-story">"${escapeHtml(item.story)}"</p>
+        <p class="experience-meta">— ${escapeHtml(item.seniorName)}, on being helped by <strong>${escapeHtml(item.volunteerName)}</strong></p>
+      </div>
+    `).join('');
+    wall.classList.remove('hidden');
+  } catch (e) {
+    // experiences API not reachable (e.g. local preview) — leave wall hidden
+  }
+}
+loadExperiences();
+
+// --- Publish an experience (staff only) ---
+const pubSubmit = document.getElementById('pub-submit');
+if (pubSubmit) {
+  pubSubmit.addEventListener('click', async () => {
+    const seniorName = document.getElementById('pub-senior-name').value.trim();
+    const volunteerName = document.getElementById('pub-volunteer-name').value.trim();
+    const volunteerEmail = document.getElementById('pub-volunteer-email').value.trim();
+    const story = document.getElementById('pub-story').value.trim();
+    const statusEl = document.getElementById('pub-status');
+
+    if (!seniorName || !volunteerName || !story) {
+      statusEl.textContent = 'Fill in at least the senior name, volunteer name, and story.';
+      statusEl.className = 'form-status error';
+      return;
+    }
+
+    pubSubmit.disabled = true;
+    try {
+      const res = await fetch('/api/experiences', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ password: editPassword, action: 'publish', seniorName, volunteerName, volunteerEmail, story })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        statusEl.textContent = data.error || 'Could not publish.';
+        statusEl.className = 'form-status error';
+      } else {
+        statusEl.textContent = data.emailSent ? 'Published and emailed the volunteer!' : `Published, but no email was sent (${data.emailReason || 'no email provided'}).`;
+        statusEl.className = 'form-status success';
+        document.getElementById('pub-senior-name').value = '';
+        document.getElementById('pub-volunteer-name').value = '';
+        document.getElementById('pub-volunteer-email').value = '';
+        document.getElementById('pub-story').value = '';
+        loadExperiences();
+      }
+    } catch (e) {
+      statusEl.textContent = 'Something went wrong — please try again.';
+      statusEl.className = 'form-status error';
+    }
+    statusEl.classList.remove('hidden');
+    pubSubmit.disabled = false;
+  });
+}
 
 // --- Fade-in on scroll ---
 const observer = new IntersectionObserver((entries) => {

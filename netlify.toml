@@ -26,3 +26,8 @@
   from = "/general"
   to = "/index.html"
   status = 200
+
+[[redirects]]
+  from = "/myexperience"
+  to = "/index.html"
+  status = 200

@@ -464,6 +464,50 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 .form-status.error { color: var(--coral); }
 .form-status.hidden { display: none; }
 
+.experiences-wall {
+  max-width: 700px;
+  margin: 50px auto 0;
+  text-align: center;
+}
+.experiences-wall.hidden { display: none; }
+.experiences-wall h3 { color: var(--teal); font-size: 1.4rem; margin-bottom: 20px; }
+.experiences-list {
+  display: grid;
+  gap: 16px;
+  text-align: left;
+}
+.experience-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+.experience-story {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+.experience-meta {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.publish-experience {
+  max-width: 460px;
+  margin: 40px auto 0;
+  background: var(--cream);
+  border: 1px dashed var(--coral);
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+}
+.publish-experience.hidden { display: none; }
+.publish-experience h3 { color: var(--coral); font-size: 1.05rem; margin-bottom: 4px; }
+
 .footer {
   text-align: center;
   padding: 40px 24px 60px;
