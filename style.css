@@ -333,55 +333,69 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 }
 .callout p { color: var(--ink); margin: 0; }
 
-.ripple-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-  margin: 28px 0 14px;
+.ripple-mini {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  text-align: center;
 }
-.ripple-card {
-  border-radius: 18px;
-  padding: 22px;
-  border: 1px solid var(--border);
-}
-.ripple-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
-.ripple-card p { font-size: 0.92rem; margin: 0; }
-.ripple-blue { background: #eaf3fb; }
-.ripple-green { background: #edf7ef; }
-.ripple-yellow { background: #fdf5e6; }
-.ripple-purple { background: #f3eef8; }
-
-.future-note {
+.ripple-mini p {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
   font-style: italic;
-  font-size: 0.92rem;
-  margin-top: 6px;
+  margin: 0;
 }
+.ripple-mini strong { color: var(--ink-soft); font-style: normal; }
 
 .involved {
   text-align: center;
   padding: 60px 0 100px;
 }
 .involved h2 { font-size: 2rem; margin-bottom: 30px; }
-.tab-nav {
+.tab-nav-primary {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  margin-bottom: 26px;
+  gap: 12px;
+  margin-bottom: 14px;
 }
-.tab-btn {
+.tab-btn-primary {
   background: var(--card);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   border-radius: 999px;
-  padding: 10px 20px;
+  padding: 14px 30px;
   font-family: inherit;
   font-weight: 800;
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   color: var(--ink-soft);
   cursor: pointer;
 }
-.tab-btn:hover { border-color: var(--teal); color: var(--ink); }
-.tab-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.tab-btn-primary:hover { border-color: var(--teal); color: var(--ink); }
+.tab-btn-primary.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+.tab-nav-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.tab-link {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px 2px;
+}
+.tab-link:hover { color: var(--teal); }
+.tab-link.active { color: var(--teal); }
+.tab-sep { color: var(--border); font-size: 0.82rem; }
 
 .tab-panels {
   max-width: 460px;

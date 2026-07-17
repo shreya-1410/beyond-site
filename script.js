@@ -138,7 +138,7 @@ const TAB_ROUTES = {
 };
 
 function activateTab(tabKey, updateUrl) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabKey));
+  document.querySelectorAll('.tab-btn, .tab-link').forEach(b => b.classList.toggle('active', b.dataset.tab === tabKey));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === tabKey));
   if (updateUrl) {
     const path = TAB_ROUTES[tabKey] || '/';
@@ -146,7 +146,7 @@ function activateTab(tabKey, updateUrl) {
   }
 }
 
-document.querySelectorAll('.tab-btn').forEach(btn => {
+document.querySelectorAll('.tab-btn, .tab-link').forEach(btn => {
   btn.addEventListener('click', () => activateTab(btn.dataset.tab, true));
 });
 
