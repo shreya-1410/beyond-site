@@ -280,6 +280,33 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 }
 .mission strong { color: var(--teal); font-style: normal; }
 
+.about {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 0 80px;
+  text-align: center;
+}
+.about .eyebrow { text-align: center; }
+.about h2 { font-size: 2rem; margin-bottom: 18px; }
+.about > p.editable {
+  text-align: left;
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+  margin-bottom: 26px;
+}
+.mission-statement {
+  margin: 0;
+  padding: 20px 26px;
+  border-left: 4px solid var(--coral);
+  background: #fff8f5;
+  border-radius: 0 14px 14px 0;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink);
+  text-align: left;
+}
+
 .section-header {
   text-align: center;
   padding: 30px 0 20px;
